@@ -33,7 +33,6 @@ if [ -z "$NAME" ]; then
     NAME=${NAME%%.*}
     echo $NAME
     zenity --error --text="No name was provided. Using default ($NAME)."
-    exit 1
 fi
 
 # Define the path for the .desktop file (in the current directory) and store in a variable
@@ -46,19 +45,19 @@ DIR=$(pwd)
 # and zenity. The first line will be redirected >
 # the following lines will be added with >>
 
-echo "[Desktop Entry]" > $DIR/$NAME.desktop
-echo "Name=$NAME" >> $DIR/$NAME.desktop
-echo "Icon=$IMAGE" >> $DIR/$NAME.desktop
-echo "Type=Application" >> $DIR/$NAME.desktop
-echo "ExecStart=$SCRIPT" >> $DIR/$NAME.desktop
+echo "[Desktop Entry]" > "$DIR/$NAME.desktop"
+echo "Name=$NAME" >> "$DIR/$NAME.desktop"
+echo "Icon=$IMAGE" >> "$DIR/$NAME.desktop"
+echo "Type=Application" >> "$DIR/$NAME.desktop"
+echo "Exec=$SCRIPT" >> "$DIR/$NAME.desktop"
 
 # Copy the .desktop file to the user's desktop
 
-cp $DIR/$NAME.desktop /home/$USER/Desktop/
+cp "$DIR/$NAME.desktop" "/home/$USER/Desktop/"
 
 # Make the .desktop file executable
 
-chmod +x /home/$USER/Desktop/$NAME.desktop
+chmod +x "/home/$USER/Desktop/$NAME.desktop"
 
 # Use Zenity to notify user that the .desktop file has been created and moved
 
