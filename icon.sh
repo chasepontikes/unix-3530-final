@@ -63,3 +63,5 @@ chmod +x /home/$USER/Desktop/$NAME.desktop
 # Use Zenity to notify user that the .desktop file has been created and moved
 
 zenity --info --title="Create desktop shortcut" --text="Shortcut to $SCRIPT has been created on your desktop."
+
+# Chase Golem - chasegolem@missouri.edu
