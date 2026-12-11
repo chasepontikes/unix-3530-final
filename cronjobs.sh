@@ -131,7 +131,7 @@ JOB="$JOB_SCHEDULE $ENV_VAR $SCRIPT"
 
 # Show confirmation
 
-CRON_LASTLINE=$(crontab - | tail -n 1)
+CRON_LASTLINE=$(crontab -l | tail -n 1)
 zenity --info --title="Schedule cronjob" --text="New cronjob scheduled. $CRON_LASTLINE"
 
 # Chase Golem - chasegolem@missouri.edu
