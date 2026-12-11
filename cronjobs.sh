@@ -127,11 +127,11 @@ if [ "$ENV" == "Yes" ]; then
 fi
 
 JOB="$JOB_SCHEDULE $ENV_VAR $SCRIPT"
-echo "$JOB" >> /etc/crontab
+(crontab -l ; echo "$JOB")| crontab -
 
 # Show confirmation
 
-CRON_LASTLINE=$(cat /etc/crontab | tail -n 1)
+CRON_LASTLINE=$(crontab - | tail -n 1)
 zenity --info --title="Schedule cronjob" --text="New cronjob scheduled. $CRON_LASTLINE"
 
 # Chase Golem - chasegolem@missouri.edu
